@@ -6,7 +6,7 @@ The WebApi Framework allows you to build a REST Api in DataFlex with the help of
 ## Swagger UI
 The WebApi Framework generates documentation for your REST Api in the format of the OpenApi specification. The OpenApi specification can then be used in tools like Swagger (https://swagger.io/) and Postman (https://www.postman.com/) to easily test your api and/or share it with a consumer of your REST api.
 
-The library comes with a web control that you can put into your web applications. This web control turns the OpenApi specification into a readable and easy to understand user interface.
+The Swagger UI web control ships as a separate package, **Web API Swagger UI**, which depends on the Web API Framework. Install it only if you want the control; the framework package itself installs no JavaScript files. The control turns the OpenApi specification into a readable and easy to understand user interface.
 
 Swagger UI is capable of describing the following aspects of your REST api:
 
@@ -24,16 +24,15 @@ Swagger UI is capable of describing the following aspects of your REST api:
 
 ## Overview
 - The [Sample](Web%20API%20Sample) folder contains a sample workspace which contains a REST api built with the library.
-- The [Library](Web%20API%20Library) folder contains the actual library that should be attached to your workspace.
+- The [Library](Web%20API%20Library) folder contains the Web API Framework package (`DataFlex-dev/Web API Framework`).
+- The [Swagger UI](Web%20API%20Swagger%20UI) folder contains the optional Swagger UI package (`DataFlex-dev/Web API Swagger UI`): the `cSwaggerUI` control and the javascript files it needs in AppHtml.
 - The [AppSrc\config](Web%20API%20Library\AppSrc\config) folder contains DataFlex Studio Create New templates for common Web API Framework objects.
-- The [WebApi](Web%20API%20Library\AppHtml\WebApi) folder contains the javascript files needed to render the Swagger UI component in the browser. This should be copied to your application's AppHtml folder.
 - The [Help](Web%20API%20Library\Help) folder contains a markdown file that serves as documentation for the WebApi framework.
 
 ## Usage
 To use the WebApi Framework in your workspace perform the following actions:
-- Attach the library to your workspace
-- If you wish to use the Swagger UI web control in your application move the [WebApi](Web%20API%20Library\AppHtml\WebApi) folder to the AppHtml folder of your application.
-- Add the lines below to your index.html
+- DataFlex 26: add `DataFlex-dev/Web API Framework` to your workspace dependencies. Add `DataFlex-dev/Web API Swagger UI` as well if you want the Swagger UI web control; it installs the javascript files and registers them as html includes.
+- DataFlex 25: attach `Web API Library/WebAPIFramework-25.0.sws`. For the Swagger UI web control also attach `Web API Swagger UI/WebAPISwaggerUI-25.0.sws`, copy the [WebApi](Web%20API%20Swagger%20UI\AppHtml\WebApi) folder to the AppHtml folder of your application and add the lines below to your index.html
 ```
 <script src="WebApi/swagger-ui-bundle.js"></script>
 <script src="WebApi/swagger-ui-standalone-preset.js"></script>

@@ -5,18 +5,9 @@
     "description": "Library that allows you to easily create REST APIs in DataFlex.",
     "df": 26.0,
     "package": {
-        "htmlIncludes": [
-            "WebApi/swagger-ui-bundle.js",
-            "WebApi/swagger-ui-standalone-preset.js",
-            "WebApi/SwaggerDocumentation.js",
-            "WebApi/swagger-ui.css"
-        ],
         "icon": "Logo.png",
-        "install": [
-            "${AppHtml}/WebApi/*"
-        ],
         "license": "BSD-3-Clause",
-        "version": "1.0.10"
+        "version": "1.1.0"
     },
     "paths": {
         "fileList": "DummyFilelist.cfg"

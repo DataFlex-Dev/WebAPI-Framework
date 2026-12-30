@@ -47,6 +47,8 @@
 **/programs/*.log
 Web API Library/DfPkg
 Web API Sample/DfPkg
+Web API Swagger UI/DfPkg
 Web API Library/AppHtml/WebUI
+Web API Swagger UI/AppHtml/WebUI
 *.inc
 Web API Sample/AppHtml/WebUI

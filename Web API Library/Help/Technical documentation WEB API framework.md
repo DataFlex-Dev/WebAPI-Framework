@@ -90,7 +90,7 @@ Optional dependencies are only needed for specific features:
 
 - The JsonWebToken library and its native DLLs are needed for the JWT sample and JWT authentication.
 - The MCP Server library is needed only for the MCP sample endpoints.
-- Swagger UI assets are needed only when using the `cSwaggerUI` control. The DataFlex 26 package installs these assets; DataFlex 25 users should copy `Web API Library/AppHtml/WebApi` to the application's `AppHtml` folder.
+- The `cSwaggerUI` control and its Swagger UI assets live in the separate **Web API Swagger UI** package (`Web API Swagger UI` folder), which depends on the Web API Framework. The DataFlex 26 package installs the assets; DataFlex 25 users attach `WebAPISwaggerUI-25.0.sws` and copy `Web API Swagger UI/AppHtml/WebApi` to the application's `AppHtml` folder.
 
 Basic setup:
 
@@ -106,8 +106,8 @@ The repository provides package/workspace files for DataFlex 25.0 and 26.0. Runt
 
 | DataFlex version | File to use | Package notes |
 | --- | --- | --- |
-| 25.0 | `WebAPIFramework-25.0.sws` | Legacy workspace format using `Config.ws`. Copy Swagger UI assets manually when using `cSwaggerUI`. |
-| 26.0 | `WebAPIFramework.sws` | JSON package format targeting `df:26.0`; declares the Web UI dependency and installs Swagger UI assets. |
+| 25.0 | `WebAPIFramework-25.0.sws` | Legacy workspace format using `Config.ws`. For `cSwaggerUI`, also attach `Web API Swagger UI/WebAPISwaggerUI-25.0.sws` and copy its Swagger UI assets manually. |
+| 26.0 | `WebAPIFramework.sws` | JSON package format targeting `df:26.0`; declares the Web UI dependency. Swagger UI is the separate `Web API Swagger UI` package (`WebAPISwaggerUI.sws`), which installs the Swagger UI assets. |
 
 Use the file that matches the DataFlex Studio version. The package formats are not interchangeable. The public framework classes and application-level endpoint code are shared between runtimes; application code should not import packages from `WebApi\Windows` or `WebApi\CrossPlatform` directly.
 
@@ -1975,6 +1975,8 @@ This class is considered private.
 **Use when:** Adding an interactive API documentation page to a web application.
 
 **Extends:** `cWebBaseControl`
+
+**Package:** `DataFlex-dev/Web API Swagger UI` (not included in the Web API Framework package).
 
 **See also:** [cOpenApiEndpoint](#47-copenapiendpoint), [cOpenApiSpecification](#422-copenapispecification)
 
